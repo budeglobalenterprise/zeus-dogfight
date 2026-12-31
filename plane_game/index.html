@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zeus Dogfight</title>
+  <meta name="description" content="A browser dogfight over procedural islands. Fly with the keyboard, a mouse, a gamepad or your phone." />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="game/style.css" />
+  <script src="/brand/brand.js"></script>
+  <script type="importmap">{ "imports": { "three": "./game/vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="view" aria-label="The dogfight"></canvas>
+
+  <canvas id="over" aria-hidden="true" hidden></canvas>
+
+  <div id="hud" hidden>
+    <div class="bar"><span>Missiles <em id="missiles"></em></span><span>Hull</span><i><b id="hull"></b></i></div>
+    <div class="score"><strong id="score">0</strong><span id="wave"></span> <span id="combo"></span></div>
+    <div class="link" id="linkBadge"></div>
+    <div id="flash"></div>
+    <div id="message" role="status"></div>
+    <div id="hint" role="status"></div>
+    <button id="boost" type="button" hidden>Boost</button>
+  </div>
+
+  <main id="menu">
+    <h1 data-brand="planeName">Zeus Dogfight</h1>
+    <p id="result">Fly with the keyboard, a mouse, a gamepad or your phone.</p>
+    <fieldset id="levels">
+      <legend>Bandits</legend>
+      <label><input type="radio" name="level" value="easy" /><span>Easy</span></label>
+      <label><input type="radio" name="level" value="normal" checked /><span>Normal</span></label>
+      <label><input type="radio" name="level" value="hard" /><span>Hard</span></label>
+    </fieldset>
+    <button id="fly" class="primary">Fly</button>
+    <fieldset id="graphics">
+      <legend>Graphics</legend>
+      <label><input type="radio" name="graphics" value="auto" checked /><span>Auto</span></label>
+      <label><input type="radio" name="graphics" value="high" /><span>High</span></label>
+      <label><input type="radio" name="graphics" value="medium" /><span>Medium</span></label>
+      <label><input type="radio" name="graphics" value="low" /><span>Low</span></label>
+    </fieldset>
+
+    <section style="display:none">
+      <h2>Tilt controller</h2>
+      <p class="warn">Take the propellers off first. The board stays in your hand and never flies.</p>
+      <div class="row">
+        <input id="address" aria-label="Board address" spellcheck="false" autocomplete="off" />
+        <button id="connect">Connect Wi-Fi</button>
+        <button id="connectUsb">Connect USB</button>
+      </div>
+      <p id="linkText">Not connected.</p>
+      <div id="tune" hidden>
+        <div class="pad"><b id="dot"></b></div>
+        <div>
+          <p class="readout" id="readout">Roll 0.0° · Pitch 0.0° <span id="fireBadge">FIRE</span></p>
+          <p>Tilt right: the dot goes right. Nose up: it goes up. If not, change these.</p>
+          <label><input type="checkbox" id="swap" /> Swap the two directions</label>
+          <label><input type="checkbox" id="flipX" /> Flip left and right</label>
+          <label><input type="checkbox" id="flipY" /> Flip up and down</label>
+          <div class="row"><button id="level">Level here (C)</button><button id="calibrate">Recalibrate, board lying still</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <dl>
+        <dt>Steer</dt><dd>W A S D / arrows, or move the mouse. W climbs. Dive to gain speed.</dd>
+        <dt>Fire</dt><dd>Space or left click. Fire in bursts, or the gun overheats.</dd>
+        <dt>Missile</dt><dd>Keep a bandit near the sight until the ring closes, then press R or right-click. On a phone it goes by itself while you fire.</dd>
+        <dt>Boost</dt><dd>Hold Shift, or the Boost button on a phone</dd>
+        <dt>Barrel roll</dt><dd>Q / E. Bullets miss you while you roll, and rockets lose you.</dd>
+        <dt>Upgrades</dt><dd>After every second wave, fly through one of three rings</dd>
+        <dt>Gamepad</dt><dd>Left stick steers, A or RT fires, X missile, LT boost, LB / RB roll, Start pauses</dd>
+        <dt>Phone</dt><dd>Drag on the left to steer, hold the right to fire, double-tap the right to roll</dd>
+        <dt>Other keys</dt><dd>P pause, M sound</dd>
+      </dl>
+    </section>
+    <p class="credit"><a href="https://games.budeglobal.in/" rel="noopener" target="_blank">More games at games.budeglobal.in</a></p>
+    <p class="credit">Idea from <a href="https://www.schematik.io/projects/skyflight-dogfight-game-axtz" rel="noopener" target="_blank">Skyflight Dogfight by Schematik</a>. This page is our own.</p>
+  </main>
+  <noscript>This game needs JavaScript.</noscript>
+  <script type="module" src="game/main.js"></script>
+</body>
+</html>
