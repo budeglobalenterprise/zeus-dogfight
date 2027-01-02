@@ -65,7 +65,7 @@ shared/
   models.js             Shared procedural 3D model helpers (local copy)
 ```
 
-> **Note on `shared/`:** This repository carries its own standalone copy of `shared/gfx.js` and `shared/models.js` (also copied into [ares-arcade](https://github.com/BUDEGlobalEnterprise/ares-arcade)). Edits here do not automatically sync to other repositories.
+> **Note on `shared/`:** This repository carries its own standalone copy of `shared/gfx.js` and `shared/models.js` (also copied into [ares-arcade](https://github.com/budeglobal/ares-arcade)). Edits here do not automatically sync to other repositories.
 
 ## Running tests
 
@@ -87,4 +87,4 @@ node --test plane_game/test/sim.test.mjs
 - Idea inspired by **[Skyflight Dogfight by Schematik](https://www.schematik.io/projects/skyflight-dogfight-game-axtz)**. This page, planes, rules, and procedural sounds are our own. No Schematik firmware or source code is included.
 - **Three.js** (`plane_game/game/vendor/three.module.min.js`): MIT License — see `plane_game/game/vendor/three.LICENSE.txt`.
 - Our source code is licensed under the **MIT License** — see [LICENSE](LICENSE). Trademarks and brand names (`Bude Made`, `BUDE Global Enterprise`, `CircuitDigest`, `LiteWing`) are excluded from the MIT grant.
-- Related projects: [games.budeglobal.in](https://games.budeglobal.in/) · [Ares Arcade](https://github.com/BUDEGlobalEnterprise/ares-arcade) · [Ghost Companion (Debug build)](https://github.com/BUDEGlobalEnterprise/ghost-companion)
+- Related projects: [games.budeglobal.in](https://games.budeglobal.in/) · [Ares Arcade](https://github.com/budeglobal/ares-arcade) · [Ghost Companion (Debug build)](https://github.com/budeglobal/ghost-companion)
